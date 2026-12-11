@@ -4,239 +4,351 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Moldova aleargă 2026</title>
-<meta name="claude:search" content="Hartă interactivă 3D a Republicii Moldova cu cursele de alergare din 2026, pe raioane. Apeși pe un raion sau pe numele lui și vezi cursele de acolo: dată, loc, probe, șosea sau trail; pentru raioanele fără curse apar cele mai apropiate. Include filtru șosea/trail, grafic pe luni și calendarul complet. Infografic de alergare, running map Moldova.">
+<meta name="claude:search" content="Hartă interactivă 3D a Republicii Moldova cu cursele de alergare din 2026, pe raioane, într-un stil de cursă de noapte: harta se aprinde în portocaliu unde se aleargă mai mult. Atingi un raion și se deschide o fișă cu cursele de acolo, ca niște numere de concurs: dată, loc, distanțe, șosea sau trail. Include următoarea cursă, anul pe luni, filtru șosea/trail și calendarul complet.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Inter:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800;900&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
 <style>
-/* Plan: brandul iRun (gheață + navy, accent verde-lime doar pe selecție). O coloană pe telefon: hartă, apoi fișa raionului;
-   pe ecran lat, harta stă în stânga și fișa în dreapta. Harta = rampă de albastru (mai multe curse = mai închis și mai înalt). */
+/* Plan: „cursă de noapte”. Cer indigo, harta 3D se aprinde în portocaliu: mai multe curse = mai înalt și mai luminos.
+   Telefon: harta pe toată lățimea + foaie glisantă jos cu fișa raionului. Desktop: fișa stă fixă în dreapta hărții.
+   Cursele sunt desenate ca numere de concurs, cu talon perforat pentru dată. */
 :root{
-  --bg:#dcecf7; --card:#ffffff; --ink:#0d1b2e; --mut:#4a607a; --line:#cfe0ee; --accent:#c6f432; --accent-ink:#0d1b2e;
-  --t0:#e4eff8; --s0:#8fb9da; --e0:#6f9cc0;
-  --t1:#5b88b3; --s1:#365a7e; --t2:#2b4a6b; --s2:#162a40; --t3:#0d1b2e; --s3:#050b14;
-  --sel-s:#6f9a00; --road:#2b4a6b; --trail:#7fa6c9;
-  --display:'Archivo Black','Arial Black',Impact,sans-serif; --body:'Inter',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+  --bg:#0a0f24; --bg2:#10183a; --card:#141d44; --line:#27336a; --ink:#f5f1e8; --mut:#a2abcf;
+  --hot:#ff8a2b; --road:#c9d2ff; --trail:#5ed6bd;
+  --t0:#19234d; --s0:#0c1331; --e0:#2e3c78;
+  --t1:#7c3d17; --s1:#4a210a;
+  --t2:#e0661c; --s2:#8f380a;
+  --t3:#ffb760; --s3:#c46a1e;
+  --selt:#ffffff; --sels:#aeb4d2;
+  --display:'Big Shoulders Display','Arial Narrow',Impact,sans-serif;
+  --body:'Manrope',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+  --peek:150px;
+  color-scheme:dark;
 }
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
-  --bg:#0d1b2e; --card:#14273f; --ink:#eef5fb; --mut:#9db5cc; --line:#24405f;
-  --t0:#1c3350; --s0:#0a1524; --e0:#35557a;
-  --t1:#4d7ba8; --s1:#2b4d70; --t2:#8fb9da; --s2:#557f9f; --t3:#eef5fb; --s3:#9db5cc;
-  --sel-s:#7ea600; --road:#8fb9da; --trail:#4d7ba8; color-scheme:dark}}
-:root[data-theme="dark"]{
-  --bg:#0d1b2e; --card:#14273f; --ink:#eef5fb; --mut:#9db5cc; --line:#24405f;
-  --t0:#1c3350; --s0:#0a1524; --e0:#35557a;
-  --t1:#4d7ba8; --s1:#2b4d70; --t2:#8fb9da; --s2:#557f9f; --t3:#eef5fb; --s3:#9db5cc;
-  --sel-s:#7ea600; --road:#8fb9da; --trail:#4d7ba8; color-scheme:dark}
 *{box-sizing:border-box;margin:0;padding:0}
-html{-webkit-text-size-adjust:100%}
-body{background:var(--bg);color:var(--ink);font-family:var(--body);font-weight:500;line-height:1.4}
-button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
-:focus-visible{outline:3px solid var(--ink);outline-offset:2px;border-radius:8px}
-.wrap{max-width:1080px;margin:0 auto;padding:20px 16px 40px;display:grid;gap:18px}
-header{display:grid;gap:8px}
-.top{display:flex;justify-content:space-between;align-items:center;gap:12px}
-.brand{font-weight:800;font-size:20px;letter-spacing:-.5px}
-.brand span{color:#5a8f00}
-.tag{background:#0d1b2e;color:#c6f432;font-weight:700;font-size:12px;letter-spacing:2px;padding:6px 10px}
-h1{font-family:var(--display);font-weight:400;font-size:clamp(34px,10.4vw,64px);line-height:.95;letter-spacing:-1.5px;text-transform:uppercase;text-wrap:balance}
-.sub{color:var(--mut);font-size:16px;max-width:56ch}
-.sub b{color:var(--ink);font-weight:800}
-.main{display:grid;gap:18px;min-width:0}
-.card{background:var(--card);border-radius:20px;padding:18px;box-shadow:0 4px 0 rgba(13,27,46,.08);min-width:0}
-.mapcard{padding:14px 10px 10px;display:grid;gap:10px}
-.bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;padding:0 6px}
-.seg{display:inline-flex;background:var(--bg);border-radius:999px;padding:3px}
-.seg button{padding:7px 14px;border-radius:999px;font-weight:700;font-size:14px;color:var(--mut)}
-.seg button[aria-pressed="true"]{background:var(--ink);color:var(--card)}
-.leg{display:flex;gap:10px;align-items:center;font-size:12.5px;font-weight:600;color:var(--mut)}
-.leg i{display:inline-block;width:13px;height:13px;border-radius:3px;margin-right:4px;vertical-align:-2px;border:1px solid var(--e0)}
-svg#map{display:block;width:100%;height:auto;max-height:66vh;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+html{-webkit-text-size-adjust:100%;background:var(--bg)}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);font-weight:500;line-height:1.45;min-height:100%;
+  background-image:radial-gradient(ellipse 90% 50% at 50% 0%,rgba(80,96,200,.22),transparent 70%),
+    radial-gradient(circle,rgba(255,255,255,.5) 1px,transparent 1.5px),radial-gradient(circle,rgba(255,255,255,.28) .8px,transparent 1.2px);
+  background-size:100% 900px,140px 140px,77px 77px;background-position:0 0,13px 40px,50px 9px;background-repeat:no-repeat,repeat,repeat}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;text-align:inherit}
+:focus-visible{outline:2px solid var(--hot);outline-offset:3px;border-radius:8px}
+.wrap{max-width:1180px;margin:0 auto;padding:22px 16px 48px;display:grid;gap:30px}
+
+/* ---------- hero ---------- */
+.hero{display:grid;gap:14px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;font-weight:800;font-size:14px}
+.brand{font-size:18px;letter-spacing:-.3px}.brand b{color:var(--hot)}
+.season{font-family:var(--display);font-weight:800;font-size:15px;letter-spacing:3px;text-transform:uppercase;color:var(--mut);border:1.5px solid var(--line);border-radius:999px;padding:4px 12px}
+h1{font-family:var(--display);font-weight:900;font-size:clamp(64px,21vw,148px);line-height:.93;letter-spacing:-.5px;text-transform:uppercase;padding-top:.04em}
+h1 em{font-style:normal;color:var(--hot);text-shadow:0 0 28px rgba(255,138,43,.45)}
+.lede{color:var(--mut);font-size:16.5px;max-width:52ch}
+.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.stat{background:var(--bg2);padding:12px 14px}
+.stat b{display:block;font-family:var(--display);font-weight:800;font-size:34px;line-height:1;font-variant-numeric:tabular-nums}
+.stat span{font-size:13px;color:var(--mut);font-weight:600}
+.next{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:14px;width:100%;background:linear-gradient(100deg,rgba(255,138,43,.18),rgba(255,138,43,.04));border:1.5px solid rgba(255,138,43,.5);border-radius:16px;padding:12px 14px}
+.next .cd{font-family:var(--display);font-weight:900;font-size:40px;line-height:.9;color:var(--hot);text-align:center;min-width:54px}
+.next .cd small{display:block;font-family:var(--body);font-size:11px;font-weight:800;letter-spacing:1.5px;text-transform:uppercase;color:var(--ink)}
+.next .k{font-size:11.5px;font-weight:800;letter-spacing:1.8px;text-transform:uppercase;color:var(--hot)}
+.next .nm{font-weight:800;font-size:16px;line-height:1.25}
+.next .lc{font-size:13.5px;color:var(--mut)}
+.next .go{font-size:22px;color:var(--hot)}
+
+/* ---------- hartă ---------- */
+.stage{display:grid;gap:18px;min-width:0}
+.mapwrap{display:grid;gap:10px;min-width:0;background:radial-gradient(ellipse 60% 45% at 50% 55%,rgba(255,138,43,.12),transparent 70%)}
+.controls{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px}
+.seg{display:inline-flex;background:var(--bg2);border:1px solid var(--line);border-radius:999px;padding:3px}
+.seg button{padding:7px 15px;border-radius:999px;font-weight:800;font-size:14px;color:var(--mut)}
+.seg button[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
+.leg{display:flex;gap:10px;align-items:center;font-size:12.5px;font-weight:700;color:var(--mut)}
+.leg i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:4px;vertical-align:-1px}
+svg#map{display:block;width:100%;height:auto;max-height:72vh;touch-action:manipulation;-webkit-tap-highlight-color:transparent;overflow:visible}
 #map g.u{cursor:pointer}
-#map .bn{font:800 13px var(--body);fill:var(--accent-ink);text-anchor:middle;pointer-events:none}
-#map .lb{font:800 18px var(--body);fill:#c6f432;text-anchor:middle;pointer-events:none}
-#map .lr{fill:#0d1b2e;stroke:#c6f432;stroke-width:1.5;pointer-events:none}
-#map .bd{fill:var(--accent);stroke:#0d1b2e;stroke-width:1.5;pointer-events:none}
-.hint{font-size:13px;color:var(--mut);padding:0 6px}
-.chips{display:flex;gap:8px;overflow-x:auto;padding:2px 6px 8px;scroll-snap-type:x proximity;scrollbar-width:thin}
-.chips button{flex:0 0 auto;scroll-snap-align:start;padding:8px 12px;border-radius:999px;border:1.5px solid var(--line);font-weight:700;font-size:14px;white-space:nowrap}
-.chips button b{font-weight:800;color:var(--mut);margin-left:5px}
-.chips button[aria-pressed="true"]{background:var(--accent);border-color:#0d1b2e;color:var(--accent-ink)}
-.chips button[aria-pressed="true"] b{color:var(--accent-ink)}
-#fisa{display:grid;gap:12px;align-content:start}
-#fisa .eyebrow{font-size:12px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--mut)}
-#fisa h2{font-family:var(--display);font-weight:400;font-size:34px;line-height:1;letter-spacing:-1px;text-transform:uppercase}
-.kpis{display:flex;flex-wrap:wrap;gap:8px}
-.kpi{background:var(--bg);border-radius:12px;padding:8px 12px;min-width:84px}
-.kpi b{display:block;font-family:var(--display);font-weight:400;font-size:22px;line-height:1.1;font-variant-numeric:tabular-nums}
-.kpi span{font-size:12.5px;color:var(--mut);font-weight:600}
-.races{list-style:none;display:grid}
-.races li{display:grid;grid-template-columns:46px 1fr;gap:12px;padding:12px 0;border-top:1px solid var(--line)}
-.races li>button{display:contents;text-align:left}
-.when{background:var(--bg);border-radius:10px;text-align:center;padding:6px 0;height:max-content}
-.when b{display:block;font-family:var(--display);font-weight:400;font-size:19px;line-height:1}
-.when span{font-size:11px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:var(--mut)}
-.rn{font-weight:800;font-size:16px;line-height:1.25}
-.rl{font-size:14px;color:var(--mut)}
-.pills{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
-.pill{font-size:12.5px;font-weight:700;padding:3px 9px;border-radius:999px;border:1.5px solid var(--line);font-variant-numeric:tabular-nums}
-.pill.ty{border-color:transparent;color:#fff;background:#2b4a6b}
-.pill.ty.t{background:#3f6f3a}
-.note{font-size:13.5px;margin-top:6px;padding-left:10px;border-left:3px solid var(--accent)}
-.empty{color:var(--mut);font-size:15px}
-h3{font-weight:800;font-size:17px}
-.h{font-size:13.5px;color:var(--mut)}
-.months{display:grid;grid-template-columns:repeat(12,1fr);gap:6px;align-items:end;height:150px;margin-top:10px}
-.months div{display:grid;gap:4px;justify-items:center;align-content:end;height:100%}
-.months i{display:block;width:100%;max-width:28px;border-radius:4px 4px 0 0;background:var(--road)}
-.months b{font-size:13px;font-weight:700;font-variant-numeric:tabular-nums}
-.months span{font-size:12px;font-weight:600;color:var(--mut)}
-.split{display:flex;gap:2px;height:14px;margin:12px 0 6px}
-.split i{display:block;height:100%}.split i:first-child{background:var(--road);border-radius:4px 0 0 4px}.split i:last-child{background:var(--trail);border-radius:0 4px 4px 0}
-.splitl{display:flex;justify-content:space-between;font-weight:800;font-size:15px}
-.splitl span{font-weight:500;color:var(--mut)}
-.two{display:grid;gap:18px}
-footer{font-size:12.5px;color:var(--mut);line-height:1.5}
+#map .pc{fill:#0a0f24;stroke:var(--t3);stroke-width:1.5;pointer-events:none}
+#map .pt{font:800 12.5px var(--body);fill:var(--ink);text-anchor:middle;pointer-events:none}
+#map .lr{fill:var(--ink);pointer-events:none}
+#map .lt{font:800 16px var(--body);fill:var(--bg);text-anchor:middle;pointer-events:none}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:2px 0 8px;scroll-snap-type:x proximity;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chips button{flex:0 0 auto;scroll-snap-align:start;padding:8px 13px;border-radius:999px;background:var(--bg2);border:1px solid var(--line);font-weight:700;font-size:14px;white-space:nowrap}
+.chips button b{font-weight:800;color:var(--hot);margin-left:6px}
+.chips button[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.chips button[aria-pressed="true"] b{color:#c2410c}
+
+/* ---------- foaia raionului ---------- */
+#sheet{position:fixed;left:0;right:0;bottom:0;z-index:30;display:flex;flex-direction:column;max-height:82vh;max-height:82dvh;
+  background:linear-gradient(180deg,#1a2452,#121a3d);border-top:1px solid #34418a;border-radius:24px 24px 0 0;
+  box-shadow:0 -18px 50px rgba(0,0,0,.55);transform:translateY(calc(100% - var(--peek)));padding-bottom:env(safe-area-inset-bottom)}
+#sheet.open{transform:none}
+@media (prefers-reduced-motion:no-preference){#sheet{transition:transform .32s cubic-bezier(.2,.8,.2,1)}}
+.handle{display:flex;justify-content:center;padding:10px 0 4px;width:100%}
+.handle span{width:44px;height:5px;border-radius:9px;background:#4a5794}
+.shead{padding:4px 20px 14px;width:100%;display:grid;gap:2px}
+.eyebrow{font-size:11.5px;font-weight:800;letter-spacing:2px;text-transform:uppercase;color:var(--mut)}
+.shead h2{font-family:var(--display);font-weight:900;font-size:40px;line-height:.95;text-transform:uppercase;letter-spacing:.2px}
+.shead p{font-size:14.5px;color:var(--mut);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.shead p b{color:var(--ink)}
+.sbody{overflow:auto;overscroll-behavior:contain;padding:0 16px 22px;display:grid;gap:14px;align-content:start}
+.kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.kpi{background:rgba(255,255,255,.05);border:1px solid var(--line);border-radius:12px;padding:9px 10px}
+.kpi b{display:block;font-family:var(--display);font-weight:800;font-size:26px;line-height:1;font-variant-numeric:tabular-nums}
+.kpi span{font-size:12px;color:var(--mut);font-weight:700}
+.sub-h{font-weight:800;font-size:15px}
+
+/* numere de concurs */
+.bibs{list-style:none;display:grid;gap:10px}
+.bib{display:grid;grid-template-columns:62px 1fr;background:var(--ink);color:#141a33;border-radius:14px;overflow:hidden}
+.bib>button{display:contents}
+.stub{display:grid;align-content:center;justify-items:center;padding:10px 0;border-right:2px dashed #c9c3b4;background:#ece6d8}
+.stub b{font-family:var(--display);font-weight:900;font-size:32px;line-height:.9}
+.stub span{font-size:11px;font-weight:800;letter-spacing:1.5px;text-transform:uppercase;color:#5b6077}
+.bib.t .stub{box-shadow:inset 5px 0 0 var(--trail)}
+.bib.s .stub{box-shadow:inset 5px 0 0 #6b78d6}
+.bm{padding:10px 12px 11px;display:grid;gap:3px;min-width:0}
+.btop{display:flex;justify-content:space-between;gap:8px;align-items:center}
+.ty{font-size:11px;font-weight:800;letter-spacing:1.4px;text-transform:uppercase;padding:2px 8px;border-radius:999px}
+.ty.s{background:#dfe3ff;color:#2a3488}.ty.t{background:#cdf3ea;color:#0b5c4c}
+.soon{font-size:11.5px;font-weight:800;color:#c2410c}
+.rn{font-weight:800;font-size:15.5px;line-height:1.25}
+.rl{font-size:13px;color:#5b6077}
+.dists{display:flex;flex-wrap:wrap;gap:5px;margin-top:3px}
+.dists span{font-size:12px;font-weight:800;padding:2px 7px;border-radius:6px;border:1.5px solid #d6d0c1;font-variant-numeric:tabular-nums}
+.note{font-size:12.5px;font-weight:600;margin-top:4px;padding:5px 8px;border-radius:8px;background:#ffe7cf;color:#7a2e05}
+.near{display:grid;grid-template-columns:62px 1fr;gap:12px;align-items:center;width:100%;padding:10px;border-radius:14px;background:rgba(255,255,255,.05);border:1px solid var(--line)}
+.near .km{font-family:var(--display);font-weight:900;font-size:28px;line-height:.9;text-align:center;color:var(--hot)}
+.near .km small{display:block;font-family:var(--body);font-size:11px;font-weight:800;color:var(--mut)}
+.near .rl{color:var(--mut)}
+.empty{color:var(--mut);font-size:14.5px}
+
+/* ---------- secțiuni ---------- */
+.block{display:grid;gap:12px;min-width:0}
+.block h2{font-family:var(--display);font-weight:900;font-size:34px;line-height:1;text-transform:uppercase}
+.block .h{font-size:14px;color:var(--mut);margin-top:-6px}
+.panel{background:var(--bg2);border:1px solid var(--line);border-radius:20px;padding:16px;min-width:0}
+.tl{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:4px;align-items:end}
+.mo{display:grid;gap:6px;justify-items:center}
+.dots{display:flex;flex-direction:column-reverse;gap:5px;align-items:center;min-height:80px;justify-content:flex-start}
+.dot{width:16px;height:16px;border-radius:50%}
+.dot.s{background:var(--road)}.dot.t{background:var(--trail)}
+.dot.nx{box-shadow:0 0 0 3px var(--bg2),0 0 0 5px var(--hot)}
+@media (prefers-reduced-motion:no-preference){.dot.nx{animation:pulse 1.8s ease-in-out infinite}}
+@keyframes pulse{50%{box-shadow:0 0 0 3px var(--bg2),0 0 0 8px rgba(255,138,43,.35)}}
+.mo>span{font-size:12px;font-weight:800;color:var(--mut)}
+.mo.now>span{color:var(--hot)}
+.tl-leg{display:flex;flex-wrap:wrap;gap:14px;font-size:13px;font-weight:700;color:var(--mut);margin-top:10px}
+.tl-leg i{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:6px;vertical-align:-1px}
+.split{display:flex;gap:3px;height:18px}
+.split i{display:block;height:100%}
+.split i:first-child{background:var(--road);border-radius:5px 0 0 5px}.split i:last-child{background:var(--trail);border-radius:0 5px 5px 0}
+.splitl{display:flex;justify-content:space-between;margin-top:8px;font-family:var(--display);font-weight:800;font-size:30px;line-height:1}
+.splitl span{font-family:var(--body);font-size:13px;font-weight:700;color:var(--mut);display:block}
+.splitl div:last-child{text-align:right}
+.fact{font-size:14px;color:var(--mut);margin-top:14px;padding-top:12px;border-top:1px solid var(--line)}
+.fact b{color:var(--ink)}
+.grid2{display:grid;gap:14px}
+.months{display:grid;gap:14px}
+.month h3{display:flex;align-items:baseline;gap:8px;font-family:var(--display);font-weight:800;font-size:22px;text-transform:uppercase;padding-bottom:6px;border-bottom:1px solid var(--line)}
+.month h3 span{font-family:var(--body);font-size:12.5px;font-weight:800;color:var(--hot)}
+.rows{list-style:none}
+.rows button{display:grid;grid-template-columns:34px 1fr auto;gap:10px;align-items:center;width:100%;padding:9px 0;border-bottom:1px solid rgba(39,51,106,.6)}
+.rows .d{font-family:var(--display);font-weight:800;font-size:22px;color:var(--mut)}
+.rows .rn{font-size:14.5px}.rows .rl{color:var(--mut);font-size:12.5px}
+.rows .mx{font-family:var(--display);font-weight:800;font-size:18px;white-space:nowrap}
+.rows .mx i{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:6px;vertical-align:2px}
+footer{font-size:12.5px;color:var(--mut);line-height:1.6}
 footer a{color:inherit}
-@media (min-width:860px){
-  .wrap{padding:36px 28px 56px;gap:24px}
-  .main{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);align-items:start}
-  .two{grid-template-columns:1fr 1fr}
-  #fisa{position:sticky;top:20px;max-height:calc(100vh - 40px);overflow:auto}
-  .brand{font-size:26px}.tag{font-size:14px}
+
+@media (max-width:899px){ body{padding-bottom:calc(var(--peek) + 24px)} }
+@media (min-width:600px){ .stats{grid-template-columns:repeat(4,minmax(0,1fr))} .months{grid-template-columns:repeat(2,minmax(0,1fr))} }
+@media (min-width:900px){
+  .wrap{padding:36px 28px 64px;gap:40px}
+  .hero{grid-template-columns:1.25fr 1fr;align-items:end;column-gap:36px}
+  .hero .top{grid-column:1/-1}
+  .hero .lede,.hero .stats,.hero .next{grid-column:2}
+  .hero h1{grid-column:1;grid-row:2/span 3}
+  .stage{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);align-items:start;gap:28px}
+  #sheet{position:sticky;top:20px;transform:none;max-height:calc(100vh - 40px);border-radius:24px;border:1px solid #34418a;box-shadow:0 20px 60px rgba(0,0,0,.4)}
+  .handle{display:none}.shead{padding-top:20px}
+  .grid2{grid-template-columns:1.4fr 1fr}
+  .months{grid-template-columns:repeat(3,minmax(0,1fr))}
 }
-@media (prefers-reduced-motion:no-preference){#map .top{transition:fill .15s}}
 </style>
 </head>
 <body>
-<div class="wrap">
-  <header>
-    <div class="top"><div class="brand">i<span>R</span>un club</div><div class="tag">SEZONUL 2026</div></div>
-    <h1>Moldova aleargă</h1>
-    <p class="sub"><b id="s-total"></b> de alergare în <b id="s-units"></b>. Apasă pe un raion ca să vezi cursele de acolo.</p>
+<main class="wrap">
+  <header class="hero">
+    <div class="top"><span class="brand">i<b>R</b>un club</span><span class="season">Sezonul 2026</span></div>
+    <h1>Moldova<br><em>aleargă</em></h1>
+    <p class="lede">Toate cursele de alergare din 2026, pe raioane. Atinge harta ca să vezi ce se aleargă la tine.</p>
+    <div class="stats" id="stats"></div>
+    <button type="button" class="next" id="next"></button>
   </header>
 
-  <div class="main">
-    <section class="card mapcard" aria-label="Harta curselor pe raioane">
-      <div class="bar">
+  <div class="stage">
+    <section class="mapwrap" aria-label="Harta curselor pe raioane">
+      <div class="controls">
         <div class="seg" role="group" aria-label="Tipul cursei">
           <button type="button" data-f="a" aria-pressed="true">Toate</button>
           <button type="button" data-f="s" aria-pressed="false">Șosea</button>
           <button type="button" data-f="t" aria-pressed="false">Trail</button>
         </div>
         <div class="leg" aria-hidden="true">
-          <span><i style="background:var(--t0)"></i>0</span><span><i style="background:var(--t1)"></i>1</span>
+          <span><i style="background:var(--t0);border:1px solid var(--e0)"></i>0</span><span><i style="background:var(--t1)"></i>1</span>
           <span><i style="background:var(--t2)"></i>2–3</span><span><i style="background:var(--t3)"></i>4+</span>
         </div>
       </div>
-      <svg id="map" role="img" aria-label="Hartă 3D a Republicii Moldova; raioanele cu mai multe curse sunt mai înalte și mai închise la culoare"></svg>
+      <svg id="map" role="img" aria-label="Hartă 3D a Republicii Moldova; raioanele cu mai multe curse sunt mai înalte și mai luminoase"></svg>
       <div class="chips" id="chips" role="group" aria-label="Alege un raion"></div>
     </section>
 
-    <section class="card" id="fisa" aria-live="polite"></section>
+    <aside id="sheet" aria-label="Fișa raionului">
+      <button type="button" class="handle" id="handle" aria-expanded="false" aria-controls="sbody" aria-label="Deschide sau închide fișa"><span></span></button>
+      <button type="button" class="shead" id="shead" aria-controls="sbody"></button>
+      <div class="sbody" id="sbody" aria-live="polite"></div>
+    </aside>
   </div>
 
-  <div class="two">
-    <section class="card">
-      <h3>Curse pe lună</h3>
-      <p class="h" id="m-sub"></p>
-      <div class="months" id="months"></div>
+  <div class="grid2">
+    <section class="block">
+      <h2>Anul în curse</h2>
+      <p class="h">Fiecare punct e o cursă. Atinge-l ca să vezi raionul ei.</p>
+      <div class="panel">
+        <div class="tl" id="tl"></div>
+        <div class="tl-leg"><span><i style="background:var(--road)"></i>Șosea</span><span><i style="background:var(--trail)"></i>Trail</span><span><i style="background:transparent;box-shadow:0 0 0 2px var(--hot)"></i>Următoarea cursă</span></div>
+      </div>
     </section>
-    <section class="card">
-      <h3>Șosea sau trail?</h3>
-      <div class="split" id="split"></div>
-      <div class="splitl" id="splitl"></div>
-      <p class="h" style="margin-top:14px" id="longest"></p>
+    <section class="block">
+      <h2>Șosea sau trail</h2>
+      <p class="h">Toate cursele din 2026, după teren.</p>
+      <div class="panel">
+        <div class="split" id="split"></div>
+        <div class="splitl" id="splitl"></div>
+        <p class="fact" id="fact"></p>
+      </div>
     </section>
   </div>
 
-  <section class="card">
-    <h3>Calendarul complet</h3>
-    <p class="h">Apasă pe o cursă ca să vezi raionul ei pe hartă.</p>
-    <ul class="races" id="all" style="margin-top:8px"></ul>
+  <section class="block">
+    <h2>Calendarul complet</h2>
+    <p class="h">Atinge o cursă ca să-i vezi raionul pe hartă.</p>
+    <div class="months" id="all"></div>
   </section>
 
   <footer>
     Surse: calendarul <a href="https://runmap.ro/">RunMap.ro</a> (curse listate pentru Republica Moldova în 2026, consultat la 11.12.2026; lista poate fi incompletă) ·
     <a href="https://logos-pres.md/en/news/over-10000-participants-from-60-countries-ran-in-the-2026-chisinau-marathon/">Logos Press</a> și
     <a href="https://radiomoldova.md/p/75151">Radio Moldova</a> (participanți) · hartă: <a href="https://www.geoboundaries.org/">geoBoundaries</a> (UNHCR, OCHA).
-    Fiecare cursă este atribuită raionului în care se află localitatea din calendar; cursele de la Cricova sunt numărate la municipiul Chișinău.
-    Distanțele până la cele mai apropiate curse sunt aproximative, măsurate în linie dreaptă între centrele raioanelor.
+    Fiecare cursă e atribuită raionului localității din calendar; cursele de la Cricova sunt numărate la municipiul Chișinău.
+    Distanțele până la cele mai apropiate curse sunt aproximative, în linie dreaptă între centrele raioanelor.
   </footer>
-</div>
+</main>
 
 <script>
 const D = /*DATE*/null;
 const LUNI = ['ian','feb','mar','apr','mai','iun','iul','aug','sep','oct','nov','dec'];
+const LUNI_L = ['Ianuarie','Februarie','Martie','Aprilie','Mai','Iunie','Iulie','August','Septembrie','Octombrie','Noiembrie','Decembrie'];
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const km = v => String(v).replace('.', ',');
 const pl = n => n + (n === 1 ? ' cursă' : n < 20 ? ' curse' : ' de curse');
 const byKey = Object.fromEntries(D.units.map(u => [u.k, u]));
 const bySlug = Object.fromEntries(D.units.map(u => [u.s, u]));
+const mobile = () => !window.matchMedia('(min-width:900px)').matches;
+const smooth = () => window.matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth';
+const today = (() => { const t = new Date(); return new Date(t.getFullYear(), t.getMonth(), t.getDate()); })();
+const dOf = r => new Date(r.d + 'T00:00:00');
+const days = r => Math.round((dOf(r) - today) / 864e5);
+const inDays = n => n === 0 ? 'azi' : n === 1 ? 'mâine' : `în ${n} zile`;
+const sorted = [...D.races].sort((a, b) => a.d.localeCompare(b.d));
+const NEXT = sorted.find(r => days(r) >= 0) || null;
+const maxP = r => Math.max(0, ...r.p);
 let filtru = 'a', sel = 'Chisinau';
 
-const racesF = () => D.races.filter(r => filtru === 'a' || r.t === filtru);
+const racesF = () => sorted.filter(r => filtru === 'a' || r.t === filtru);
 const count = () => { const c = {}; racesF().forEach(r => c[r.u] = (c[r.u] || 0) + 1); return c; };
-const H = n => n ? 12 + 20 * Math.sqrt(n) : 8;
+const H = n => n ? 12 + 20 * Math.sqrt(n) : 7;
 const tier = n => n >= 4 ? 3 : n >= 2 ? 2 : n;
 const dist = (a, b) => { const R = 6371, r = Math.PI / 180, dLa = (b.lat - a.lat) * r, dLo = (b.lon - a.lon) * r;
   const h = Math.sin(dLa / 2) ** 2 + Math.cos(a.lat * r) * Math.cos(b.lat * r) * Math.sin(dLo / 2) ** 2; return 2 * R * Math.asin(Math.sqrt(h)); };
+const kind = k => k === 'Chisinau' || k === 'Balti' || k === 'Bender' ? 'Municipiu' : k === 'Gagauzia' ? 'UTA Găgăuzia' : k === 'Transnistria' ? 'Regiunea transnistreană' : 'Raion';
 
 function drawMap() {
-  const c = count(), pad = 6;
-  let defs = '', g = '', badges = '', lab = '', top = 0;
+  const c = count(), pad = 8;
+  let defs = '<filter id="glow" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="6" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>';
+  let g = '', pins = '', lab = '', hit = '', top = 0;
   for (const u of D.units) {
     const n = c[u.k] || 0, h = Math.round(H(n)), t = tier(n), on = u.k === sel;
     defs += `<path id="p-${u.s}" d="${u.d}"/>`;
     let side = '';
     for (let k = 0; k < h; k++) side += `<use href="#p-${u.s}" y="${-k}"/>`;
-    g += `<g class="u" data-k="${esc(u.k)}"><title>${esc(u.n)}: ${pl(n)}</title><g fill="${on ? 'var(--sel-s)' : `var(--s${t})`}">${side}</g>` +
-      `<use class="top" href="#p-${u.s}" y="${-h}" fill="${on ? 'var(--accent)' : `var(--t${t})`}" stroke="${on ? '#0d1b2e' : t ? `var(--s${t})` : 'var(--e0)'}" stroke-width="${on ? 2 : 1}" stroke-linejoin="round"/></g>`;
+    const tf = on ? 'var(--selt)' : `var(--t${t})`, sf = on ? 'var(--sels)' : `var(--s${t})`, st = on ? '#ffffff' : t ? `var(--s${t})` : 'var(--e0)';
+    g += `<g class="u" data-k="${esc(u.k)}"><title>${esc(u.n)}: ${pl(n)}</title><g fill="${sf}">${side}</g>` +
+      `<use href="#p-${u.s}" y="${-h}" fill="${tf}" stroke="${st}" stroke-width="${on ? 1.5 : .8}" stroke-linejoin="round"${n && !on ? ' filter="url(#glow)"' : ''}/></g>`;
     top = Math.max(top, h - u.t);
+    if (u.b - u.t < 30) hit += `<g class="u" data-k="${esc(u.k)}"><title>${esc(u.n)}: ${pl(n)}</title><use href="#p-${u.s}" y="${-h}" fill="transparent" stroke="transparent" stroke-width="18" stroke-linejoin="round" pointer-events="all"/></g>`;
+    if (n) pins += `<circle class="pc" cx="${u.cx}" cy="${u.cy - h}" r="${n > 9 ? 12.5 : 10.5}"/><text class="pt" x="${u.cx}" y="${u.cy - h + 4.3}">${n}</text>`;
     if (on) {
-      const w = u.n.length * 11 + 28, x = Math.min(D.w - w / 2, Math.max(w / 2, u.cx)), y = u.cy - h - (n ? 26 : 18);
-      lab = `<path class="lr" d="M${u.cx} ${u.cy - h - (n ? 11 : 1)}l-6 -8h12z"/><rect class="lr" x="${x - w / 2}" y="${y - 30}" width="${w}" height="30" rx="15"/><text class="lb" x="${x}" y="${y - 9}">${esc(u.n)}</text>`;
-      top = Math.max(top, 34 - y);
+      const w = u.n.length * 10 + 30, x = Math.min(D.w - w / 2, Math.max(w / 2, u.cx)), y = u.cy - h - (n ? 22 : 12);
+      lab = `<path class="lr" d="M${u.cx} ${y + 9}l-7 -10h14z"/><rect class="lr" x="${x - w / 2}" y="${y - 31}" width="${w}" height="32" rx="16"/><text class="lt" x="${x}" y="${y - 9.5}">${esc(u.n)}</text>`;
+      top = Math.max(top, 36 - y);
     }
-    if (n) badges += `<circle class="bd" cx="${u.cx}" cy="${u.cy - h}" r="${n > 9 ? 12 : 10}"/><text class="bn" x="${u.cx}" y="${u.cy - h + 4.5}">${n}</text>`;
   }
+  top = Math.ceil(top) + 6;
   const m = $('map');
-  top = Math.ceil(top) + 8;
-  m.setAttribute('viewBox', `${-pad} ${-top} ${D.w + 2 * pad} ${D.h + top + pad + 10}`);
-  m.innerHTML = `<defs>${defs}</defs>${g}${badges}${lab}`;
+  m.setAttribute('viewBox', `${-pad} ${-top} ${D.w + 2 * pad} ${D.h + top + pad}`);
+  m.innerHTML = `<defs>${defs}</defs>${g}${hit}${pins}${lab}`;
 }
 
-function raceLi(r, clickable) {
-  const d = new Date(r.d + 'T00:00:00');
-  const inner = `<div class="when"><b>${d.getDate()}</b><span>${LUNI[d.getMonth()]}</span></div><div>` +
-    `<div class="rn">${esc(r.n)}</div><div class="rl">${esc(r.l)}${clickable ? ' · ' + esc(byKey[r.u].n) : ''}</div>` +
-    `<div class="pills"><span class="pill ty ${r.t}">${r.t === 't' ? 'Trail' : 'Șosea'}</span>` +
-    (r.p.length ? r.p.map(p => `<span class="pill">${km(p)} km</span>`).join('') : '<span class="pill">probe neanunțate</span>') + `</div>` +
-    (r.x && !clickable ? `<div class="note">${esc(r.x)}</div>` : '') + `</div>`;
-  return clickable ? `<li><button type="button" data-go="${esc(r.u)}">${inner}</button></li>` : `<li>${inner}</li>`;
+function bib(r) {
+  const d = dOf(r), n = days(r);
+  return `<li class="bib ${r.t}"><div class="stub"><b>${d.getDate()}</b><span>${LUNI[d.getMonth()]}</span></div><div class="bm">` +
+    `<div class="btop"><span class="ty ${r.t}">${r.t === 't' ? 'Trail' : 'Șosea'}</span>${n >= 0 && n <= 60 ? `<span class="soon">${inDays(n)}</span>` : ''}</div>` +
+    `<div class="rn">${esc(r.n)}</div><div class="rl">${esc(r.l)}</div>` +
+    `<div class="dists">${r.p.length ? r.p.map(p => `<span>${km(p)} km</span>`).join('') : '<span>distanțe neanunțate</span>'}</div>` +
+    (r.x ? `<div class="note">${esc(r.x)}</div>` : '') + `</div></li>`;
 }
 
-function drawFisa() {
-  const u = byKey[sel], all = D.races.filter(r => r.u === sel), list = all.filter(r => filtru === 'a' || r.t === filtru);
+function nearest(u) {
+  const c = count();
+  return D.units.filter(o => c[o.k] && o.k !== u.k).map(o => ({ o, d: dist(u, o), n: c[o.k] })).sort((a, b) => a.d - b.d).slice(0, 3);
+}
+
+function drawSheet() {
+  const u = byKey[sel], all = sorted.filter(r => r.u === sel), list = all.filter(r => filtru === 'a' || r.t === filtru);
   const fl = filtru === 's' ? ' de șosea' : filtru === 't' ? ' de trail' : '';
-  let h = `<div class="eyebrow">${u.k === 'Chisinau' || u.k === 'Balti' || u.k === 'Bender' ? 'Municipiu' : u.k === 'Gagauzia' ? 'Unitate teritorială autonomă' : u.k === 'Transnistria' ? 'Regiunea transnistreană' : 'Raion'}</div><h2>${esc(u.n)}</h2>`;
+  let summary, body = '';
   if (list.length) {
-    const s = list.filter(r => r.t === 's').length, mx = Math.max(...list.map(r => Math.max(0, ...r.p)));
-    h += `<div class="kpis"><div class="kpi"><b>${list.length}</b><span>${list.length === 1 ? 'cursă' : 'curse'} în 2026</span></div>` +
-      `<div class="kpi"><b>${s} / ${list.length - s}</b><span>șosea / trail</span></div>` +
-      (mx ? `<div class="kpi"><b>${km(mx)} km</b><span>cea mai lungă probă</span></div>` : '') + `</div>` +
-      `<ul class="races">${list.map(r => raceLi(r, false)).join('')}</ul>`;
+    const s = list.filter(r => r.t === 's').length, mx = Math.max(...list.map(maxP));
+    summary = `<b>${pl(list.length)}${fl}</b> în 2026 · ${s} pe șosea, ${list.length - s} trail`;
+    body = `<div class="kpis"><div class="kpi"><b>${list.length}</b><span>${list.length === 1 ? 'cursă' : 'curse'}</span></div>` +
+      `<div class="kpi"><b>${s}/${list.length - s}</b><span>șosea / trail</span></div>` +
+      `<div class="kpi"><b>${mx ? km(mx) : '–'}</b><span>km, proba maximă</span></div></div>` +
+      `<ul class="bibs">${list.map(bib).join('')}</ul>`;
   } else {
-    h += `<p class="empty">${all.length ? `Nicio cursă${fl} aici în 2026; raionul are ${pl(all.length)} de alt tip.` : `Nicio cursă${fl} listată aici în calendarul 2026.`}</p>`;
-    const c = count();
-    const near = D.units.filter(o => c[o.k] && o.k !== sel).map(o => ({ o, km: dist(u, o) })).sort((a, b) => a.km - b.km).slice(0, 3);
-    if (near.length) h += `<h3>Cele mai apropiate curse</h3><ul class="races">` + near.map(({ o, km: k }) => {
-      const rs = racesF().filter(r => r.u === o.k);
-      return `<li><button type="button" data-go="${esc(o.k)}"><div class="when"><b>${Math.round(k / 5) * 5}</b><span>km</span></div><div>` +
-        `<div class="rn">${esc(o.n)} · ${pl(rs.length)}</div><div class="rl">${rs.slice(0, 3).map(r => esc(r.n)).join(', ')}${rs.length > 3 ? ' și altele' : ''}</div></div></button></li>`;
-    }).join('') + `</ul>`;
+    const near = nearest(u);
+    summary = near.length ? `Nicio cursă${fl} aici. Cea mai aproape: <b>${esc(near[0].o.n)}</b>, ~${Math.max(5, Math.round(near[0].d / 5) * 5)} km` : `Nicio cursă${fl} în calendar.`;
+    body = `<p class="empty">${all.length ? `Raionul are ${pl(all.length)} de alt tip; schimbă filtrul ca să le vezi.` : 'Raionul nu are curse în calendarul 2026. Iată unde poți alerga aproape:'}</p>` +
+      (near.length ? `<div class="sub-h">Cele mai apropiate curse</div>` + near.map(({ o, d, n }) => {
+        const rs = racesF().filter(r => r.u === o.k);
+        return `<button type="button" class="near" data-go="${esc(o.k)}"><div class="km">${Math.max(5, Math.round(d / 5) * 5)}<small>km</small></div><div>` +
+          `<div class="rn">${esc(o.n)} · ${pl(n)}</div><div class="rl">${rs.slice(0, 3).map(r => esc(r.n)).join(', ')}${rs.length > 3 ? ' și altele' : ''}</div></div></button>`;
+      }).join('') : '');
   }
-  $('fisa').innerHTML = h;
+  $('shead').innerHTML = `<span class="eyebrow">${kind(u.k)}</span><h2>${esc(u.n)}</h2><p>${summary}</p>`;
+  $('sbody').innerHTML = body;
+  $('sbody').scrollTop = 0;
+  fitPeek();
+}
+
+function fitPeek() {
+  const p = $('handle').offsetHeight + $('shead').offsetHeight;
+  if (p) document.documentElement.style.setProperty('--peek', p + 'px');
+}
+function setOpen(v) {
+  $('sheet').classList.toggle('open', v);
+  $('handle').setAttribute('aria-expanded', v);
 }
 
 function drawChips() {
@@ -245,41 +357,64 @@ function drawChips() {
   $('chips').innerHTML = us.map(u => `<button type="button" data-go="${esc(u.k)}" aria-pressed="${u.k === sel}">${esc(u.n)}${c[u.k] ? `<b>${c[u.k]}</b>` : ''}</button>`).join('');
 }
 
-function drawRest() {
-  const rs = racesF(), c = count(), m = Array(12).fill(0);
-  rs.forEach(r => m[+r.d.slice(5, 7) - 1]++);
-  const mx = Math.max(1, ...m);
-  $('s-total').textContent = pl(D.races.length);
-  $('s-units').textContent = new Set(D.races.map(r => r.u)).size + ' raioane și municipii';
-  $('months').innerHTML = m.map((v, i) => `<div title="${LUNI[i]}: ${pl(v)}"><b>${v || ''}</b><i style="height:${v / mx * 96}px"></i><span>${LUNI[i][0].toUpperCase()}</span></div>`).join('');
-  const peak = m.map((v, i) => [v, i]).filter(x => x[0] === Math.max(...m) && x[0] > 0).map(x => LUNI[x[1]]);
-  $('m-sub').textContent = rs.length ? `Cele mai multe: ${peak.join(', ')} (câte ${Math.max(...m)})` : 'Nicio cursă pentru acest filtru';
+function drawStatic() {
   const S = D.races.filter(r => r.t === 's').length, T = D.races.length - S;
+  const lg = D.races.reduce((a, b) => maxP(b) > maxP(a) ? b : a);
+  const units = new Set(D.races.map(r => r.u)).size;
+  $('stats').innerHTML = [[D.races.length, 'curse în 2026'], [units, 'raioane și municipii'], [`${S}/${T}`, 'șosea / trail'], [`${km(maxP(lg))} km`, 'cea mai lungă probă']]
+    .map(([b, s]) => `<div class="stat"><b>${b}</b><span>${s}</span></div>`).join('');
+  if (NEXT) {
+    const n = days(NEXT), d = dOf(NEXT);
+    $('next').dataset.go = NEXT.u;
+    $('next').innerHTML = `<div class="cd">${n <= 1 ? (n ? '1' : '0') : n}<small>${n === 1 ? 'zi' : 'zile'}</small></div>` +
+      `<div><div class="k">Următoarea cursă</div><div class="nm">${esc(NEXT.n)}</div><div class="lc">${d.getDate()} ${LUNI[d.getMonth()]} · ${esc(NEXT.l)}</div></div><div class="go" aria-hidden="true">→</div>`;
+  } else $('next').hidden = true;
   $('split').innerHTML = `<i style="flex:${S}"></i><i style="flex:${T}"></i>`;
-  $('splitl').innerHTML = `<div>${S} <span>șosea</span></div><div><span>trail</span> ${T}</div>`;
-  const lg = D.races.reduce((a, b) => Math.max(0, ...b.p) > Math.max(0, ...a.p) ? b : a);
-  $('longest').textContent = `Cea mai lungă probă a anului: ${km(Math.max(...lg.p))} km, la ${lg.n} (${byKey[lg.u].n}).`;
-  $('all').innerHTML = rs.map(r => raceLi(r, true)).join('');
+  $('splitl').innerHTML = `<div>${S}<span>pe șosea</span></div><div>${T}<span>trail</span></div>`;
+  $('fact').innerHTML = `Cea mai lungă probă: <b>${km(maxP(lg))} km</b> la ${esc(lg.n)} (${esc(byKey[lg.u].n)}). La Chișinău Marathon au alergat <b>peste 10.000</b> de oameni din 60 de țări.`;
 }
 
-function select(k, scroll) {
+function drawLists() {
+  const rs = racesF(), m = Array.from({ length: 12 }, () => []);
+  rs.forEach(r => m[dOf(r).getMonth()].push(r));
+  const nowM = today.getFullYear() === 2026 ? today.getMonth() : -1;
+  $('tl').innerHTML = m.map((list, i) => `<div class="mo${i === nowM ? ' now' : ''}"><div class="dots">` +
+    list.map(r => `<button type="button" class="dot ${r.t}${r === NEXT ? ' nx' : ''}" data-go="${esc(r.u)}" aria-label="${esc(r.n)}, ${dOf(r).getDate()} ${LUNI[i]}, ${esc(byKey[r.u].n)}" title="${esc(r.n)} · ${dOf(r).getDate()} ${LUNI[i]}"></button>`).join('') +
+    `</div><span>${LUNI[i][0].toUpperCase()}</span></div>`).join('');
+  $('all').innerHTML = m.map((list, i) => list.length ? `<div class="month"><h3>${LUNI_L[i]} <span>${pl(list.length)}</span></h3><ul class="rows">` +
+    list.map(r => `<li><button type="button" data-go="${esc(r.u)}"><span class="d">${String(dOf(r).getDate()).padStart(2, '0')}</span>` +
+      `<span><div class="rn">${esc(r.n)}</div><div class="rl">${esc(byKey[r.u].n)} · ${esc(r.l)}</div></span>` +
+      `<span class="mx"><i style="background:var(--${r.t === 't' ? 'trail' : 'road'})"></i>${maxP(r) ? km(maxP(r)) + ' km' : '–'}</span></button></li>`).join('') +
+    `</ul></div>` : '').join('') || '<p class="empty">Nicio cursă pentru acest filtru.</p>';
+}
+
+function select(k, open) {
   if (!byKey[k]) return;
-  sel = k; drawMap(); drawChips(); drawFisa();
+  sel = k; drawMap(); drawChips(); drawSheet();
   try { history.replaceState(null, '', '#' + byKey[k].s); } catch (e) {}
   const on = $('chips').querySelector('[aria-pressed="true"]');
-  if (on) $('chips').scrollTo({ left: on.offsetLeft - 16, behavior: 'smooth' });
-  if (scroll && window.matchMedia('(max-width:859px)').matches) $('fisa').scrollIntoView({ behavior: window.matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth', block: 'nearest' });
+  if (on) $('chips').scrollTo({ left: on.offsetLeft - 8, behavior: smooth() });
+  if (open && mobile()) setOpen(true);
 }
 
 document.addEventListener('click', e => {
-  const u = e.target.closest('g.u'); if (u) return select(u.dataset.k, true);
-  const go = e.target.closest('[data-go]'); if (go) { const inMap = go.closest('#chips'); select(go.dataset.go, !inMap); if (!inMap && !go.closest('#fisa')) $('map').scrollIntoView({ behavior: 'smooth', block: 'start' }); return; }
-  const f = e.target.closest('[data-f]'); if (f) { filtru = f.dataset.f; document.querySelectorAll('[data-f]').forEach(b => b.setAttribute('aria-pressed', b === f)); drawRest(); select(sel, false); }
+  const u = e.target.closest('#map g.u'); if (u) return select(u.dataset.k, true);
+  const f = e.target.closest('[data-f]');
+  if (f) { filtru = f.dataset.f; document.querySelectorAll('[data-f]').forEach(b => b.setAttribute('aria-pressed', b === f)); drawLists(); return select(sel, false); }
+  if (e.target.closest('#handle') || e.target.closest('#shead')) { if (mobile()) setOpen(!$('sheet').classList.contains('open')); return; }
+  const go = e.target.closest('[data-go]');
+  if (go) {
+    const fromSheet = go.closest('#sheet'), fromChips = go.closest('#chips');
+    select(go.dataset.go, true);
+    if (!fromSheet && !fromChips && !mobile()) document.querySelector('.stage').scrollIntoView({ behavior: smooth(), block: 'start' });
+  }
 });
-const fromHash = () => { const u = bySlug[location.hash.slice(1)]; if (u && u.k !== sel) select(u.k, false); };
-window.addEventListener('hashchange', fromHash);
+document.addEventListener('keydown', e => { if (e.key === 'Escape') setOpen(false); });
+window.addEventListener('resize', fitPeek);
+window.addEventListener('hashchange', () => { const u = bySlug[location.hash.slice(1)]; if (u && u.k !== sel) select(u.k, false); });
 const h0 = bySlug[location.hash.slice(1)]; if (h0) sel = h0.k;
-drawRest(); drawMap(); drawChips(); drawFisa();
+drawStatic(); drawLists(); drawMap(); drawChips(); drawSheet();
+if (document.fonts) document.fonts.ready.then(fitPeek);
 </script>
 </body>
 </html>
