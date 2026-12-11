@@ -1,0 +1,33 @@
+{
+  "sursa": "Calendar RunMap.ro (evenimente marcate Republica Moldova, 2026), consultat la 11.12.2026. Raionul este atribuit după localitatea indicată în calendar.",
+  "curse": [
+    {"nume": "Alergarea de Crăciun", "data": "2026-01-04", "loc": "Cetatea Bender", "unitate": "Bender", "tip": "șosea", "maxKm": 10, "probe": [10,5,2.5]},
+    {"nume": "LOVE RUN Fest", "data": "2026-02-14", "loc": "Vinăria Cricova", "unitate": "Chisinau", "tip": "șosea", "maxKm": 8, "probe": [8,4]},
+    {"nume": "Mărțișor Trail Run", "data": "2026-03-01", "loc": "Căpriana – Scoreni", "unitate": "Straseni", "tip": "trail", "maxKm": 21, "probe": [21,11,6]},
+    {"nume": "Crosul caritabil „Alerg pentru mama”", "data": "2026-03-08", "loc": "Parcul Valea Morilor, Chișinău", "unitate": "Chisinau", "tip": "șosea", "maxKm": 10, "probe": [10,5,2.5]},
+    {"nume": "Mileștii Mici Winerun", "data": "2026-03-14", "loc": "Vinăria Mileștii Mici", "unitate": "Ialoveni", "tip": "șosea", "maxKm": 10, "probe": [10]},
+    {"nume": "Semimaratonul de primăvară", "data": "2026-03-21", "loc": "Novokotovsk, raionul Slobozia", "unitate": "Transnistria", "tip": "șosea", "maxKm": 21, "probe": [21,10,3]},
+    {"nume": "OM Half Marathon (Semimaratonul Internațional Chișinău)", "data": "2026-04-26", "loc": "Chișinău", "unitate": "Chisinau", "tip": "șosea", "maxKm": 21.1, "probe": [21.1,10.5], "nota": "Peste 4.000 de sportivi din 38 de țări (Radio Moldova)."},
+    {"nume": "VOLVO Ultra Race", "data": "2026-05-02", "loc": "Vinăria Poiana, Ulmu", "unitate": "Ialoveni", "tip": "trail", "maxKm": 58, "probe": [58,24,11]},
+    {"nume": "Wake Run", "data": "2026-05-16", "loc": "Wakepark, lângă Sireți și Vatra", "unitate": "Straseni", "tip": "șosea", "maxKm": 21, "probe": [21,12,6]},
+    {"nume": "LEGAL Half Marathon Chișinău", "data": "2026-05-31", "loc": "Chișinău", "unitate": "Chisinau", "tip": "șosea", "maxKm": 21, "probe": [21,10,2.5]},
+    {"nume": "Nocturne Night Run", "data": "2026-06-20", "loc": "Château Purcari", "unitate": "Stefan Voda", "tip": "trail", "maxKm": 20, "probe": [20,10,5]},
+    {"nume": "Chisinau 10 km Night Run", "data": "2026-06-27", "loc": "Chișinău", "unitate": "Chisinau", "tip": "șosea", "maxKm": 10, "probe": [10,5]},
+    {"nume": "Maraton La Fetești", "data": "2026-07-04", "loc": "Fetești, raionul Edineț", "unitate": "Edinet", "tip": "trail", "maxKm": 43, "probe": [43,23,14]},
+    {"nume": "Colinele Mircești", "data": "2026-08-01", "loc": "Crama Mircești", "unitate": "Ungheni", "tip": "trail", "maxKm": 14, "probe": [14,6]},
+    {"nume": "Maratonul Dragonul de Aur", "data": "2026-08-29", "loc": "Butuceni, Orheiul Vechi", "unitate": "Orhei", "tip": "trail", "maxKm": 44.5, "probe": [44.5,23,14]},
+    {"nume": "Chișinău Marathon", "data": "2026-09-13", "loc": "Piața Marii Adunări Naționale, Chișinău", "unitate": "Chisinau", "tip": "șosea", "maxKm": 42.2, "probe": [42.2,21.1,10,5], "nota": "Peste 10.000 de participanți din 60 de țări (Logos Press)."},
+    {"nume": "NordRun", "data": "2026-09-19", "loc": "Pădurea Rădoaia, raionul Sîngerei", "unitate": "SIngerei", "tip": "trail", "maxKm": 21, "probe": [21,10,5]},
+    {"nume": "Border Marathon", "data": "2026-09-26", "loc": "Cahul", "unitate": "Cahul", "tip": "trail", "maxKm": 42, "probe": [42,21,11]},
+    {"nume": "FETEASCA RUN", "data": "2026-09-26", "loc": "Cricova", "unitate": "Chisinau", "tip": "trail", "maxKm": 10, "probe": [10]},
+    {"nume": "Acasă la Taraboste", "data": "2026-10-04", "loc": "Château Vartely, Orhei", "unitate": "Orhei", "tip": "trail", "maxKm": 14, "probe": [14]},
+    {"nume": "TulbuRun la Asconi", "data": "2026-10-10", "loc": "Vinăria Asconi, Puhoi", "unitate": "Ialoveni", "tip": "trail", "maxKm": 11.2, "probe": [11.2,6.8]},
+    {"nume": "Everesting Movila Măgura", "data": "2026-10-23", "loc": "Movila Măgura, raionul Fălești", "unitate": "Falesti", "tip": "trail", "maxKm": 142, "probe": [142,125,101,77,58,46,22,10]},
+    {"nume": "HalloWeRun by Cricova", "data": "2026-10-31", "loc": "Beciurile Cricova", "unitate": "Chisinau", "tip": "șosea", "maxKm": 10, "probe": [10,5]},
+    {"nume": "Diabetes Run", "data": "2026-11-14", "loc": "Chișinău", "unitate": "Chisinau", "tip": "șosea", "maxKm": 10, "probe": [10,5,2.5]},
+    {"nume": "Semimaraton Dealul Bălănești", "data": "2026-11-21", "loc": "Bălănești, raionul Nisporeni", "unitate": "Nisporeni", "tip": "trail", "maxKm": 22, "probe": [22,12,5]},
+    {"nume": "WAKE Golden Run", "data": "2026-11-28", "loc": "WakePark.md, Pănășești", "unitate": "Straseni", "tip": "trail", "maxKm": 21, "probe": [21,10,6]},
+    {"nume": "Maratonul de Crăciun by Moldcell", "data": "2026-12-13", "loc": "Piața Marii Adunări Naționale, Chișinău", "unitate": "Chisinau", "tip": "șosea", "maxKm": 3, "probe": [3]},
+    {"nume": "Mandarin Run", "data": "2026-12-27", "loc": "Chișinău", "unitate": "Chisinau", "tip": "șosea", "maxKm": null, "probe": []}
+  ]
+}
